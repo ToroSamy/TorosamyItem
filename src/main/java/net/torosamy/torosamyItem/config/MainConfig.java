@@ -11,6 +11,7 @@ public class MainConfig implements IConfigManage {
     public String resourcePackSha;
     public String resourcePackUrl;
     public String resourcePackUuid;
+    public Boolean resourcePackEnable;
 //    public Boolean removeUnknownCustomItem;
     
     public CatalogDefaultItem catalogDefaultItem = new CatalogDefaultItem();
