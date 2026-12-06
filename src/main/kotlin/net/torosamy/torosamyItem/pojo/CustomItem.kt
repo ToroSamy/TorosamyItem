@@ -7,7 +7,6 @@ import net.torosamy.torosamyItem.pojo.command.sub.Consume
 import net.torosamy.torosamyItem.pojo.command.sub.Interact
 import net.torosamy.torosamyItem.pojo.command.sub.SlotCommand
 import net.torosamy.torosamyItem.pojo.command.sub.Timer
-import net.torosamy.torosamyItem.pojo.crop.Crop
 import org.bukkit.Material
 import org.bukkit.configuration.ConfigurationSection
 import org.bukkit.inventory.ItemStack
@@ -32,11 +31,7 @@ class CustomItem(config: ConfigurationSection, key: String) {
     val attack: SlotCommand
     
     val defense: SlotCommand
-    
-    val isBlock: Boolean
-    
-    val crop: Crop
-    
+
     fun getHashCode(): Int {
         return NbtUtil.getInteger(itemStack, TorosamyItemAPI.GET_TOROSAMY_HASH_CODE_KEY())
     }
@@ -68,11 +63,7 @@ class CustomItem(config: ConfigurationSection, key: String) {
         this.interact = config.getBoolean("interact", false)
         
         this.disappear.addAll(config.getStringList("disappear"))
-        
-        this.isBlock = config.getBoolean("isBlock", false)
-        
-        this.crop = Crop(config.getConfigurationSection("crop"))
-        
+
         this.consume = Consume(config.getConfigurationSection("consume"))
         
         this.timer = Timer(config.getConfigurationSection("timer"))

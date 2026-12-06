@@ -10,55 +10,62 @@ import org.bukkit.event.inventory.InventoryPickupItemEvent
 import org.bukkit.event.inventory.InventoryType
 
 class MoveItemListener : Listener {
+    // 判断当前打开的容器是否属于黑名单容器
+    private fun isBlackContainer(inventoryType: InventoryType): Boolean {
+        if (inventoryType == InventoryType.CRAFTING) {
+            return false
+        }
+        return ConfigUtil.mainConfig.blackContainer.contains(inventoryType.name)
+    }
+
+    // 阻止玩家在"黑名单容器"中点击/移动 Torosamy 物品
     @EventHandler
     fun onClickCurrent(event: InventoryClickEvent) {
         val item = event.currentItem ?: return
-        
-        if(item.type == Material.AIR) {
+
+        if (item.type == Material.AIR) {
             return
         }
-        
+
         if (!TorosamyItemAPI.isTorosamyItem(item)) {
             return
         }
-        
-        val inventoryType = event.inventory.type
-        for (blackContainer in ConfigUtil.mainConfig.blackContainer) {
-            if (blackContainer != "CRAFTING" && inventoryType == InventoryType.valueOf(blackContainer)) { 
-                event.isCancelled = true 
-            }
+
+        if (isBlackContainer(event.inventory.type)) {
+            event.isCancelled = true
         }
     }
 
+    // 阻止玩家把光标上拿着的 Torosamy 物品放进黑名单容器
     @EventHandler
     fun onClick(event: InventoryClickEvent) {
-        val item = event.cursor ?: return
-        
-        if(item.type == Material.AIR) {
+        val item = event.cursor
+
+        if (item.type == Material.AIR) {
             return
         }
-        
+
         if (!TorosamyItemAPI.isTorosamyItem(item)) {
             return
         }
-        
-        for (blackContainer in ConfigUtil.mainConfig.blackContainer) {
-            if (blackContainer == "CRAFTING" && event.slotType == InventoryType.SlotType.CRAFTING) { 
-                event.isCancelled = true 
-            }
+
+        // 当前打开的容器类型在黑名单中则取消
+        if (isBlackContainer(event.inventory.type)) {
+            event.isCancelled = true
         }
     }
 
+    // 阻止漏斗吸取 Torosamy 物品
     @EventHandler
     fun onHopperGetItem(event: InventoryPickupItemEvent) {
         val itemStack = event.item.itemStack
+
         if (!TorosamyItemAPI.isTorosamyItem(itemStack)) {
             return
         }
-        for (blackContainer in ConfigUtil.mainConfig.blackContainer) {
-            if (blackContainer == "HOPPER") { 
-                event.isCancelled = true
-            }
+
+        if (ConfigUtil.mainConfig.blackContainer.contains("HOPPER")) {
+            event.isCancelled = true
         }
     }
 }
