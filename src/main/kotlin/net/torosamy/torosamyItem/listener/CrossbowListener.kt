@@ -16,11 +16,7 @@ class CrossbowListener : Listener {
             return
         }
 
-        if (!TorosamyItemAPI.isTorosamyItem(bow)) {
-            return
-        }
-
-        val customItem = TorosamyItemAPI.getCustomItem(TorosamyItemAPI.getItemKey(bow)) ?: return
+        val customItem = TorosamyItemAPI.getCustomItem(bow) ?: return
         
         if (!customItem.preventShoot) {
             return

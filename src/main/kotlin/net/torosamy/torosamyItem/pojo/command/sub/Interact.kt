@@ -4,7 +4,7 @@ import net.torosamy.torosamyItem.pojo.command.SubCommand
 import org.bukkit.configuration.ConfigurationSection
 import org.bukkit.entity.Player
 
-class Interact private constructor(key: String, config: ConfigurationSection) {
+class Interact {
     val key: String
     val cooldown: Int
     val leftClick: Boolean
@@ -12,8 +12,8 @@ class Interact private constructor(key: String, config: ConfigurationSection) {
     val playerCooldown = HashMap<String, Long>()
     val sneak: Boolean
     val onlyMainHand: Boolean
-    
-    init {
+
+    private constructor(key: String, config: ConfigurationSection) {
         this.key = key
         this.cooldown = config.getInt("cooldown",0)
         this.leftClick = config.getBoolean("leftClick", false)

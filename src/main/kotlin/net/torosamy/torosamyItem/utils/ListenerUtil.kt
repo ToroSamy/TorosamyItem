@@ -9,7 +9,6 @@ object ListenerUtil {
         TorosamyItem.plugin.server.pluginManager.registerEvents(UpdateItemListener(),TorosamyItem.plugin)
         TorosamyItem.plugin.server.pluginManager.registerEvents(CommandItemListener(),TorosamyItem.plugin)
         TorosamyItem.plugin.server.pluginManager.registerEvents(MoveItemListener(),TorosamyItem.plugin)
-        TorosamyItem.plugin.server.pluginManager.registerEvents(CatalogClickListener(),TorosamyItem.plugin)
         TorosamyItem.plugin.server.pluginManager.registerEvents(ItemConsumeListener(),TorosamyItem.plugin)
         TorosamyItem.plugin.server.pluginManager.registerEvents(PlayAnimationListener(),TorosamyItem.plugin)
         TorosamyItem.plugin.server.pluginManager.registerEvents(AttackDefenseListener(),TorosamyItem.plugin)

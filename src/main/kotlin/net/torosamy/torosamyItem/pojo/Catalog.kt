@@ -1,0 +1,46 @@
+package net.torosamy.torosamyItem.pojo
+
+import net.torosamy.torosamyCore.menu.MenuHolder
+import net.torosamy.torosamyItem.api.TorosamyItemAPI
+import net.torosamy.torosamyItem.utils.ConfigUtil
+import org.bukkit.configuration.ConfigurationSection
+import org.bukkit.entity.Player
+import org.bukkit.event.inventory.InventoryClickEvent
+
+class Catalog : MenuHolder {
+    private constructor(config: ConfigurationSection, catalogName: String) :
+        super(catalogName, config.getString("title", ConfigUtil.langConfig.catalogTitle), formatSize(config.getInt("size", 54)), true) {
+        register(false)
+    }
+
+    override fun handleClick(event: InventoryClickEvent?, player: Player?) {
+        if (player == null || event == null) {
+            return
+        }
+
+        if (player.isOp) {
+            val item = inventory.getItem(event.slot)
+            if (item != null && TorosamyItemAPI.isTorosamyItem(item)) {
+                player.inventory.addItem(item)
+            }
+        }
+
+        if (event.isLeftClick) {
+            runLeftScript(player, event.slot)
+            return
+        }
+
+        if (event.isRightClick) {
+            runRightScript( player, event.slot)
+            return
+        }
+    }
+
+    companion object {
+        fun generate(config: ConfigurationSection): Catalog? {
+            val catalogName = config.getString("catalog-name", null) ?: return null
+
+            return Catalog(config, catalogName)
+        }
+    }
+}

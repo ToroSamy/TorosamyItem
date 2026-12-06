@@ -1,0 +1,27 @@
+catalog-name: furniture_spring_festival_page_1
+size: 54
+title: "&9家具图鉴"
+
+items:
+  主菜单:
+    display: "&6主菜单"
+    material: CLOCK
+    lore:
+      - '&e➤右键打开菜单'
+    unbreakable: true
+    enchantment:
+      - DURABILITY:1
+    update: true
+    item-flag-list:
+    - "HIDE_ATTRIBUTES"
+    - "HIDE_UNBREAKABLE"
+    - "HIDE_ENCHANTS"
+    - "HIDE_POTION_EFFECTS"
+    commands:
+      menu:
+        cooldown: 0
+        commands:
+          - '[console] dm open 主菜单 %player_name%'
+        leftClick: false
+    leftConsume: false
+    rightConsume: false

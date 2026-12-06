@@ -16,7 +16,7 @@ class TimerTask : BukkitRunnable() {
                 if (!isTorosamyItem(item)) {
                     continue
                 }
-                val customItem = TorosamyItemAPI.getCustomItem(TorosamyItemAPI.getItemKey(item)) ?: continue
+                val customItem = TorosamyItemAPI.getCustomItem(item) ?: continue
 
                 customItem.timer.runCommands(player, slot)
             }

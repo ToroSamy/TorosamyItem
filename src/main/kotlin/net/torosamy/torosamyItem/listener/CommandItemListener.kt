@@ -23,9 +23,8 @@ class CommandItemListener : Listener {
         if (item.type == Material.AIR) {
             return
         }
-        if (!TorosamyItemAPI.isTorosamyItem(item)) return
 
-        val customItem = TorosamyItemAPI.getCustomItem(TorosamyItemAPI.getItemKey(item)) ?: return
+        val customItem = TorosamyItemAPI.getCustomItem(item) ?: return
         
         val isRightClick = (action == Action.RIGHT_CLICK_AIR || action == Action.RIGHT_CLICK_BLOCK)
         

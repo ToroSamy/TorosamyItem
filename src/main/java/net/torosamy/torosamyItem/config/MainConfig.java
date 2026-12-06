@@ -13,11 +13,4 @@ public class MainConfig implements IConfigManage {
     public String resourcePackUuid;
     public Boolean resourcePackEnable;
 //    public Boolean removeUnknownCustomItem;
-    
-    public CatalogDefaultItem catalogDefaultItem = new CatalogDefaultItem();
-    public class CatalogDefaultItem implements IConfigManage {
-//        public List<Integer> slots;
-        public List<String> rightCommands;
-        public List<String> leftCommands;
-    }
 }

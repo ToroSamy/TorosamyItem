@@ -89,11 +89,6 @@ class SetCommands {
 
         val equipment = player.equipment
 
-        if (equipment == null) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound))
-            return
-        }
-
         val item = equipment.itemInMainHand
 
         val meta = item.itemMeta
@@ -105,7 +100,7 @@ class SetCommands {
 
         meta.setCustomModelData(value)
 
-        item.setItemMeta(meta)
+        item.itemMeta = meta
     }
 
     @Command(value = "ti display <player> <value>")
@@ -118,11 +113,6 @@ class SetCommands {
         }
 
         val equipment = player.equipment
-
-        if (equipment == null) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound))
-            return
-        }
 
         val meta = equipment.itemInMainHand.itemMeta
 
@@ -156,8 +146,8 @@ class SetCommands {
         }
         
         TrimData.getInstance().setMeta(player, meta, value)
-        
-        item.setItemMeta(meta)
+
+        item.itemMeta = meta
     }
 
     @Command(value = "ti key <player> <value>")
@@ -169,18 +159,11 @@ class SetCommands {
             return
         }
 
-        val equipment = player.equipment
-
-        if (equipment == null) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound))
-            return
-        }
-
-        val item = equipment.itemInMainHand
+        val item = player.equipment.itemInMainHand
 
         val customItem = TorosamyItemAPI.getCustomItem(value) ?: return
 
-        NbtUtil.setString(item, TorosamyItemAPI.GET_TOROSAMY_ITEM_KEY(), customItem.getKey())
+        NbtUtil.setString(item, TorosamyItemAPI.TOROSAMY_ITEM_KEY, customItem.itemKey)
     }
 
     @Command(value = "ti material <player> <value>")
@@ -192,14 +175,7 @@ class SetCommands {
             return
         }
 
-        val equipment = player.equipment
-
-        if (equipment == null) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound))
-            return
-        }
-
-        val item = equipment.itemInMainHand
+        val item = player.equipment.itemInMainHand
 
         val material = Material.getMaterial(value.uppercase()) ?: return
 

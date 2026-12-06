@@ -12,10 +12,8 @@ class ItemConsumeListener : Listener{
         if (!TorosamyItemAPI.isTorosamyItem(event.item)) {
             return
         }
-        
-        val itemKey = TorosamyItemAPI.getItemKey(event.item)
 
-        val customItem = TorosamyItemAPI.getCustomItem(itemKey) ?: return
+        val customItem = TorosamyItemAPI.getCustomItem(event.item) ?: return
 
         val player = event.player
         

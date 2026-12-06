@@ -1,7 +1,9 @@
 package net.torosamy.torosamyItem.commands
 
+import net.torosamy.torosamyCore.menu.MenuHolder
 import net.torosamy.torosamyCore.utils.MessageUtil
 import net.torosamy.torosamyItem.api.TorosamyItemAPI
+import net.torosamy.torosamyItem.pojo.Catalog
 import net.torosamy.torosamyItem.utils.ConfigUtil
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
@@ -18,19 +20,19 @@ class PlayerCommands {
     @Permission("torosamyitem.catalog")
     @CommandDescription("打开图鉴")
     fun catalogPage(player: Player, @Argument(value = "catalog", suggestions = "catalog") catalogName: String) {
-        val catalogInventory = TorosamyItemAPI.getCatalog(catalogName)
+        val catalog = MenuHolder.getMenu(catalogName, Catalog::class.java)
 
-        if (catalogInventory == null) {
+        if (catalog == null) {
             player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.pageError))
             return
         }
-        
-        catalogInventory.open(player)
+
+        player.openInventory(catalog.inventory)
     }
-    
+
     @Suggestions("catalog")
     fun catalogSuggest(context: CommandContext<CommandSender>, input: CommandInput): List<String> {
-        return TorosamyItemAPI.getCatalogNames()
+        return MenuHolder.getMenuNames(Catalog::class.java)
     }
 
     @Suggestions("item")

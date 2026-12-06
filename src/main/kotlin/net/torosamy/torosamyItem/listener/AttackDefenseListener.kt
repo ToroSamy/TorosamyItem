@@ -10,45 +10,33 @@ class AttackDefenseListener : Listener {
     @EventHandler
     fun onDefense(event: EntityDamageByEntityEvent) {
         val player = event.entity as? Player ?: return
-        
-        val equipment = player.equipment ?: return
 
-        for (slot in TorosamyItemAPI.EQUIPMENT_SLOTS) {
-            val item = equipment.getItem(slot)
+        val holders = HashMap<String, String>()
+        holders["%defenser%"] = event.entity.name
+        holders["%attacker%"] = event.damager.name
 
-            if (!TorosamyItemAPI.isTorosamyItem(item)) {
-                continue
-            }
-            val customItem = TorosamyItemAPI.getCustomItem(TorosamyItemAPI.getItemKey(item)) ?: continue
-
-            val holders = customItem.defense.command.copyHolder()
-            
-            holders["%defenser%"] = event.entity.name
-            holders["%attacker%"] = event.damager.name
-            
-            customItem.defense.runCommands(player, slot, holders)
-        }
+        run(player, holders)
     }
 
     @EventHandler
     fun onAttack(event: EntityDamageByEntityEvent) {
         val player = event.damager as? Player ?: return
 
-        val equipment = player.equipment ?: return
+        val holders = HashMap<String, String>()
+        holders["%defenser%"] = event.entity.name
+        holders["%attacker%"] = event.damager.name
+
+        run(player, holders)
+    }
+
+    private fun run(player: Player, holders: HashMap<String, String>) {
+        val equipment = player.equipment
 
         for (slot in TorosamyItemAPI.EQUIPMENT_SLOTS) {
             val item = equipment.getItem(slot)
 
-            if (!TorosamyItemAPI.isTorosamyItem(item)) {
-                continue
-            }
-            val customItem = TorosamyItemAPI.getCustomItem(TorosamyItemAPI.getItemKey(item)) ?: continue
+            val customItem = TorosamyItemAPI.getCustomItem(item) ?: continue
 
-            val holders = customItem.attack.command.copyHolder()
-
-            holders["%defenser%"] = event.entity.name
-            holders["%attacker%"] = event.damager.name
-            
             customItem.attack.runCommands(player, slot, holders)
         }
     }
