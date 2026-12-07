@@ -21,6 +21,10 @@ class UpdateItemListener : Listener {
 
         val displayName = TorosamyCoreAPI.getDisplayName(oldItem)
 
+        if (!TorosamyItemAPI.isTorosamyItem(oldItem)) {
+            return
+        }
+
         val customItem = TorosamyItemAPI.getCustomItem(oldItem)
 
         if (customItem == null) {
