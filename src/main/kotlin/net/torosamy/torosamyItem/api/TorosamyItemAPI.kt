@@ -5,6 +5,7 @@ import net.kyori.adventure.resource.ResourcePackInfo
 import net.kyori.adventure.resource.ResourcePackRequest
 import net.kyori.adventure.text.Component
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI
+import net.torosamy.torosamyCore.menu.MenuHolder
 import net.torosamy.torosamyCore.utils.MessageUtil
 import net.torosamy.torosamyCore.utils.NbtUtil
 import net.torosamy.torosamyItem.TorosamyItem
@@ -77,7 +78,7 @@ object TorosamyItemAPI {
         items.clear()
 
         TorosamyCoreAPI.getConfigs(TorosamyItem.plugin, listOf("Item")).values.forEach{
-            val catalog = Catalog.generate(it)
+            val catalog = Catalog.get(it)
 
             val itemListSection = it.getConfigurationSection("items") ?: return@forEach
 

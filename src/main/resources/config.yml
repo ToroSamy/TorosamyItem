@@ -33,21 +33,3 @@ resource-pack-enable: false
 resource-pack-url: "https://www.bitlie.net/BitLie.zip"
 resource-pack-sha: "47c13982d45c5264c1705cef974b5704010313c7"
 resource-pack-uuid: "d6e16dcf-3f21-3a5f-83f7-c3fd8da45da6"
-
-catalog-default-item:
-  display: "&e装饰线"
-  material: GRAY_STAINED_GLASS_PANE
-  lore:
-    - "&6&m                     "
-    - "&e&l ▪ 左键查看更新日志"
-    - "&e&l ▪ 右键查看活动内容"
-    - "&6&m                     "
-  enchantment:
-    - DURABILITY:1
-  item-flag-list:
-    - "HIDE_ATTRIBUTES"
-    - "HIDE_ENCHANTS"
-  right-commands: 
-    - '[player] item-catalog'
-  left-commands:
-    - '[player] item-catalog'
