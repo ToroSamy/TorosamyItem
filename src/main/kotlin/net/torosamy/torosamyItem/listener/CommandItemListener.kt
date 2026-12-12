@@ -59,7 +59,7 @@ class CommandItemListener : Listener {
                 .replace("{s}", remainTime.toString())
                 .replace("{key}", command.key)
 
-            player.sendMessage(MessageUtil.format(message))
+            player.sendMessage(MessageUtil.component(message))
         }
     }
 }

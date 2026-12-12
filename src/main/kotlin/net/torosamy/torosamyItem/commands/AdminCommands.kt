@@ -20,7 +20,7 @@ class AdminCommands {
     fun reloadConfig(sender: CommandSender, @Argument("resourced")@Default("false") resourced: Boolean) {
         ConfigUtil.reloadConfig()
         TorosamyItemAPI.loadItems()
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.reloadMessage))
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.reloadMessage))
         
         if (!resourced) {
             return
@@ -39,7 +39,7 @@ class AdminCommands {
         val customItem = TorosamyItemAPI.getCustomItem(itemName)
 
         if (customItem == null) {
-            sender.sendMessage(MessageUtil.format(player, ConfigUtil.langConfig.customNotFound))
+            sender.sendMessage(MessageUtil.component(player, ConfigUtil.langConfig.customNotFound))
             return
         }
         val item = customItem.getItem()
@@ -54,7 +54,7 @@ class AdminCommands {
         val customItem = TorosamyItemAPI.getCustomItem(itemName)
 
         if (customItem == null) {
-            sender.sendMessage(MessageUtil.format(player, ConfigUtil.langConfig.customNotFound))
+            sender.sendMessage(MessageUtil.component(player, ConfigUtil.langConfig.customNotFound))
             return
         }
         val item = customItem.getItem()
@@ -74,16 +74,16 @@ class AdminCommands {
     @CommandDescription("给予指定数量的自定义物品")
     fun giveMoreItem(sender: CommandSender, @Argument("player") player: Player, @Argument(value = "item", suggestions = "item") itemName: String, @Argument("amount") amount: Int, @Argument("messaged")@Default("true") messaged: Boolean) {
         if (player.inventory.firstEmpty() == -1) {
-            sender.sendMessage(MessageUtil.format(player, ConfigUtil.langConfig.packageOverflow))
+            sender.sendMessage(MessageUtil.component(player, ConfigUtil.langConfig.packageOverflow))
 
             if (player.name != sender.name) {
-                player.sendMessage(MessageUtil.format(player, ConfigUtil.langConfig.packageOverflow))
+                player.sendMessage(MessageUtil.component(player, ConfigUtil.langConfig.packageOverflow))
             }
         }
         val customItem = TorosamyItemAPI.getCustomItem(itemName)
 
         if (customItem == null) {
-            sender.sendMessage(MessageUtil.format(player, ConfigUtil.langConfig.customNotFound))
+            sender.sendMessage(MessageUtil.component(player, ConfigUtil.langConfig.customNotFound))
             return
         }
         val item = customItem.getItem()
@@ -94,7 +94,7 @@ class AdminCommands {
             return
         }
         
-        val message: String = MessageUtil.format(player, ConfigUtil.langConfig.giveSuccessful.replace("%item%", itemName))
+        val message = MessageUtil.component(player, ConfigUtil.langConfig.giveSuccessful.replace("%item%", itemName))
         
         sender.sendMessage(message)
     }
@@ -113,10 +113,8 @@ class AdminCommands {
     @Permission("torosamyitem.animation")
     @CommandDescription("播放玩家的装备动画")
     fun animation(sender: CommandSender, @Argument("player") player: Player) {
-        val equipment = player.equipment ?: return
-        
-        if (TorosamyItemAPI.canPlayAnimation(equipment.itemInMainHand) ||
-            TorosamyItemAPI.canPlayAnimation(equipment.itemInOffHand)) {
+        if (TorosamyItemAPI.canPlayAnimation(player.equipment.itemInMainHand) ||
+            TorosamyItemAPI.canPlayAnimation(player.equipment.itemInOffHand)) {
             TorosamyCoreAPI.playAnimation(player)
         }
     }

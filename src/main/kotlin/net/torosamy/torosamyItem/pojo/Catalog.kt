@@ -6,6 +6,7 @@ import net.torosamy.torosamyItem.utils.ConfigUtil
 import org.bukkit.configuration.ConfigurationSection
 import org.bukkit.entity.Player
 import org.bukkit.event.inventory.InventoryClickEvent
+import org.bukkit.event.inventory.InventoryCloseEvent
 
 class Catalog : MenuHolder {
     private constructor(config: ConfigurationSection, catalogName: String) :
@@ -13,11 +14,7 @@ class Catalog : MenuHolder {
         register(false)
     }
 
-    override fun handleClick(event: InventoryClickEvent?, player: Player?) {
-        if (player == null || event == null) {
-            return
-        }
-
+    override fun handleClick(event: InventoryClickEvent, player: Player) {
         if (player.isOp) {
             val item = inventory.getItem(event.slot)
             if (item != null && TorosamyItemAPI.isTorosamyItem(item)) {
@@ -34,6 +31,10 @@ class Catalog : MenuHolder {
             runRightScript( player, event.slot)
             return
         }
+    }
+
+    override fun handleCloseGUI(event: InventoryCloseEvent, player: Player) {
+        return
     }
 
     companion object {

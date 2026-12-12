@@ -23,7 +23,7 @@ class PlayerCommands {
         val catalog = MenuHolder.getMenu(catalogName, Catalog::class.java)
 
         if (catalog == null) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.pageError))
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.pageError))
             return
         }
 

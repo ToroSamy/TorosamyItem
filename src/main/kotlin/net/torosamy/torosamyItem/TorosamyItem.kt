@@ -12,13 +12,12 @@ import org.bukkit.plugin.java.JavaPlugin
 class TorosamyItem : JavaPlugin() {
     companion object {
         lateinit var plugin: TorosamyItem
-        
+            private set
     }
 
     override fun onEnable() {
         plugin = this
-        
-//        TorosamyItemAPI.updateBindEnable()
+
         
         ConfigUtil.initConfig()
         ConfigUtil.reloadConfig()
@@ -29,14 +28,14 @@ class TorosamyItem : JavaPlugin() {
         ListenerUtil.registerListener()
         SchedulerUtil.registerScheduler()
         
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&a插件 &eTorosamyItem &a成功开启喵~"))
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&a作者 &eTorosamy|yweiyang"))
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&a插件 &eTorosamyItem &a成功开启喵~"))
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&a作者 &eTorosamy|yweiyang"))
     }
 
     override fun onDisable() {
         ConfigUtil.saveConfig()
         
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&c插件 &eTorosamyItem &c成功关闭喵~"))
-        Bukkit.getConsoleSender().sendMessage(MessageUtil.format("&b[服务器娘]&c作者 &eTorosamy|yweiyang"))
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&c插件 &eTorosamyItem &c成功关闭喵~"))
+        Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&c作者 &eTorosamy|yweiyang"))
     }
 }

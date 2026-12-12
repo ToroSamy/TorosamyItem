@@ -60,7 +60,7 @@ class SetCommands {
     @CommandDescription("给手上物品设置工具属性")
     fun setTool(sender: CommandSender, @Argument("player") player: Player, @Argument("rules") rulesInput: String) {
         if (!player.isOnline) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
             return
         }
 
@@ -83,7 +83,7 @@ class SetCommands {
     @CommandDescription("给手上物品设置CustomModelData")
     fun customModelData(sender: CommandSender, @Argument("player") player: Player, @Argument("value") value: Int) {
         if (!player.isOnline) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
             return
         }
 
@@ -94,7 +94,7 @@ class SetCommands {
         val meta = item.itemMeta
 
         if (meta == null) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
             return
         }
 
@@ -108,7 +108,7 @@ class SetCommands {
     @CommandDescription("给手上物品设置display")
     fun display(sender: CommandSender, @Argument("player") player: Player, @Argument("value") value: String) {
         if (!player.isOnline) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
             return
         }
 
@@ -117,7 +117,7 @@ class SetCommands {
         val meta = equipment.itemInMainHand.itemMeta
 
         if (meta == null) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
             return
         }
 
@@ -132,7 +132,7 @@ class SetCommands {
     @CommandDescription("给手上物品设置trim")
     fun trim(sender: CommandSender, @Argument("player") player: Player, @Argument("value") value: String) {
         if (!player.isOnline) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
             return
         }
 
@@ -141,7 +141,7 @@ class SetCommands {
         val meta = item.itemMeta
 
         if (meta == null) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
             return
         }
         
@@ -155,7 +155,7 @@ class SetCommands {
     @CommandDescription("给手上物品设置Key")
     fun key(sender: CommandSender, @Argument("player") player: Player, @Argument("value") value: String) {
         if (!player.isOnline) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
             return
         }
 
@@ -171,7 +171,7 @@ class SetCommands {
     @CommandDescription("给手上物品设置材质")
     fun material(sender: CommandSender, @Argument("player") player: Player, @Argument("value") value: String) {
         if (!player.isOnline) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
             return
         }
 
