@@ -56,8 +56,8 @@ class CommandItemListener : Listener {
             }
 
             val message = ConfigUtil.langConfig.commandCooldown
-                .replace("{s}", remainTime.toString())
-                .replace("{key}", command.key)
+                .replace("%s%", remainTime.toString())
+                .replace("%key%", command.key)
 
             player.sendMessage(MessageUtil.component(message))
         }

@@ -17,7 +17,7 @@ class RemoveCommands {
     @CommandDescription("删除装备的纹饰")
     fun removeTrim(sender: CommandSender, @Argument("player") player: Player) {
         if (!player.isOnline) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(MessageUtil.playerNotFound()))
             return
         }
 
@@ -26,7 +26,7 @@ class RemoveCommands {
         val meta = item.itemMeta
 
         if (meta == null) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(MessageUtil.playerNotFound()))
             return
         }
 
@@ -43,7 +43,7 @@ class RemoveCommands {
     @CommandDescription("删除物品的工具挖掘属性 (DataComponent Tool)")
     fun removeTool(sender: CommandSender, @Argument("player") player: Player) {
         if (!player.isOnline) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(MessageUtil.playerNotFound()))
             return
         }
 

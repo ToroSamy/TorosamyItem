@@ -77,6 +77,14 @@ object TorosamyItemAPI {
     fun loadItems(){
         items.clear()
 
+        Bukkit.getOnlinePlayers().forEach {
+            if (it.openInventory.topInventory.holder is Catalog) {
+                it.closeInventory()
+            }
+        }
+
+        MenuHolder.clearMenus(Catalog::class.java)
+
         TorosamyCoreAPI.getConfigs(TorosamyItem.plugin, listOf("Item")).values.forEach{
             val catalog = Catalog.get(it)
 

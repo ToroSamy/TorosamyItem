@@ -20,7 +20,7 @@ class LookCommands {
     @CommandDescription("查看手上的物品的NBT")
     fun lookNbtString(sender: CommandSender, @Argument("player") player: Player, @Argument("key") key: String) {
         if (!player.isOnline) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(MessageUtil.playerNotFound()))
             return
         }
 
@@ -40,7 +40,7 @@ class LookCommands {
     @CommandDescription("查看手上的物品的NBT")
     fun lookNbtInt(sender: CommandSender, @Argument("player") player: Player, @Argument("key") key: String) {
         if (!player.isOnline) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(MessageUtil.playerNotFound()))
             return
         }
 
@@ -60,7 +60,7 @@ class LookCommands {
     @CommandDescription("查看手上的物品的基础信息")
     fun lookCustomModelData(sender: CommandSender, @Argument("player") player: Player) {
         if (!player.isOnline) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound))
+            sender.sendMessage(MessageUtil.component(MessageUtil.playerNotFound()))
             return
         }
 
