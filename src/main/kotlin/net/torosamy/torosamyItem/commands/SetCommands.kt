@@ -88,9 +88,7 @@ class SetCommands {
             return
         }
 
-        val equipment = player.equipment
-
-        val item = equipment.itemInMainHand
+        val item = player.inventory.itemInMainHand
 
         val meta = item.itemMeta
 
@@ -113,7 +111,7 @@ class SetCommands {
             return
         }
 
-        val item = player.equipment.itemInMainHand
+        val item = player.inventory.itemInMainHand
 
         if (item.itemMeta == null) {
             sender.sendMessage(MessageUtil.component(MessageUtil.playerNotFound()))
@@ -156,7 +154,7 @@ class SetCommands {
             return
         }
 
-        val item = player.equipment.itemInMainHand
+        val item = player.inventory.itemInMainHand
 
         val customItem = TorosamyItemAPI.getCustomItem(value) ?: return
 
@@ -172,7 +170,7 @@ class SetCommands {
             return
         }
 
-        val item = player.equipment.itemInMainHand
+        val item = player.inventory.itemInMainHand
 
         val material = Material.getMaterial(value.uppercase()) ?: return
 

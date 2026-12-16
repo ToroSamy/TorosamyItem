@@ -3,7 +3,7 @@ package net.torosamy.torosamyItem.pojo
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI
 import net.torosamy.torosamyCore.utils.NbtUtil
 import net.torosamy.torosamyItem.api.TorosamyItemAPI
-import net.torosamy.torosamyItem.api.TorosamyItemAPI.TOROSAMY_ITEM_KEY
+import net.torosamy.torosamyItem.api.TorosamyItemAPI.TOROSAMY_HASH_CODE_KEY
 import net.torosamy.torosamyItem.pojo.command.sub.Consume
 import net.torosamy.torosamyItem.pojo.command.sub.Interact
 import net.torosamy.torosamyItem.pojo.command.sub.SlotCommand
@@ -67,7 +67,7 @@ class CustomItem {
     }
 
     fun updateItem(oldItem: ItemStack) : Boolean{
-        val oldHashCode = NbtUtil.getInteger(oldItem, TOROSAMY_ITEM_KEY)
+        val oldHashCode = NbtUtil.getInteger(oldItem, TOROSAMY_HASH_CODE_KEY)
 
         if(hashCode == oldHashCode) {
             return false
