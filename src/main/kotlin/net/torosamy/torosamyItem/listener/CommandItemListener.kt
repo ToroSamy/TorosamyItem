@@ -43,10 +43,6 @@ class CommandItemListener : Listener {
             if (command.onlyMainHand && event.hand != EquipmentSlot.HAND) {
                 continue
             }
-            
-            if (command.sneak && !player.isSneaking) {
-                continue
-            }
 
             val remainTime = command.updateCooldown(player)
 

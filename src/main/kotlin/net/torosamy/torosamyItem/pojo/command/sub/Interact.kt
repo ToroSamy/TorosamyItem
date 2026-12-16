@@ -10,14 +10,12 @@ class Interact {
     val leftClick: Boolean
     val subCommand: SubCommand
     val playerCooldown = HashMap<String, Long>()
-    val sneak: Boolean
     val onlyMainHand: Boolean
 
     private constructor(key: String, config: ConfigurationSection) {
         this.key = key
         this.cooldown = config.getInt("cooldown",0)
         this.leftClick = config.getBoolean("leftClick", false)
-        this.sneak = config.getBoolean("sneak", false)
         this.onlyMainHand = config.getBoolean("onlyMainHand", true)
         this.subCommand = SubCommand(config)
     }
