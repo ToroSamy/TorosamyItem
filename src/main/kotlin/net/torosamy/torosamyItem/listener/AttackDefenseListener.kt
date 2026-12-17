@@ -15,7 +15,7 @@ class AttackDefenseListener : Listener {
         holders["%defenser%"] = event.entity.name
         holders["%attacker%"] = event.damager.name
 
-        run(player, holders)
+        run(player, holders, false)
     }
 
     @EventHandler
@@ -26,10 +26,10 @@ class AttackDefenseListener : Listener {
         holders["%defenser%"] = event.entity.name
         holders["%attacker%"] = event.damager.name
 
-        run(player, holders)
+        run(player, holders, true)
     }
 
-    private fun run(player: Player, holders: HashMap<String, String>) {
+    private fun run(player: Player, holders: HashMap<String, String>, attack: Boolean) {
         val equipment = player.equipment
 
         for (slot in TorosamyItemAPI.EQUIPMENT_SLOTS) {
@@ -37,7 +37,11 @@ class AttackDefenseListener : Listener {
 
             val customItem = TorosamyItemAPI.getCustomItem(item) ?: continue
 
-            customItem.attack.runCommands(player, slot, holders)
+            if (attack) {
+                customItem.attack.runCommands(player, slot, holders)
+                continue
+            }
+            customItem.defense.runCommands(player, slot, holders)
         }
     }
 }

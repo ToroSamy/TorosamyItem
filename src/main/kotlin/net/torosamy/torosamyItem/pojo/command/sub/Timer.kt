@@ -5,13 +5,13 @@ import org.bukkit.entity.Player
 import org.bukkit.inventory.EquipmentSlot
 
 class Timer{
-    var counts: Int = 0
+    val countdown = HashMap<String, Int>()
     
     val seconds: Int
     
     val command: SlotCommand
     
-    public constructor(config: ConfigurationSection?) {
+    constructor(config: ConfigurationSection?) {
         this.command = SlotCommand(config)
         
         if (config == null) {
@@ -22,22 +22,19 @@ class Timer{
         this.seconds = config.getInt("seconds", -1)
     }
 
-    public fun runCommands(player: Player, slot: EquipmentSlot) {
+    fun runCommands(player: Player, slot: EquipmentSlot) {
         if (!player.isOnline) {
             return
         }
 
-        if (seconds == -1) {
+        val counter = countdown.getOrDefault(player.name, 0) + 1
+
+        if (counter < seconds) {
+            countdown[player.name] = counter
             return
         }
 
-        if (counts != seconds) {
-            counts++
-            return
-        }
-
-        counts = 0
-        
+        countdown[player.name] = 0
         command.runCommands(player, slot)
     }
 }

@@ -9,8 +9,8 @@ import org.bukkit.event.inventory.InventoryClickEvent
 import org.bukkit.event.inventory.InventoryCloseEvent
 
 class Catalog : MenuHolder {
-    private constructor(config: ConfigurationSection, catalogName: String) :
-        super(catalogName, config.getString("title", ConfigUtil.langConfig.catalogTitle), 54, true) {
+    private constructor(config: ConfigurationSection, catalogName: String, size: Int) :
+        super(catalogName, config.getString("title", ConfigUtil.langConfig.catalogTitle), size, true) {
         register(false)
     }
 
@@ -41,7 +41,10 @@ class Catalog : MenuHolder {
         fun get(config: ConfigurationSection): Catalog? {
             val catalogName = config.getString("catalog-name", null) ?: return null
 
-            val catalog = getMenu(catalogName, Catalog::class.java) ?: return Catalog(config, catalogName)
+            val rawSize = config.getInt("size", 54)
+            val size = if (rawSize in 1..54) rawSize else 54
+
+            val catalog = getMenu(catalogName, Catalog::class.java) ?: return Catalog(config, catalogName, size)
 
             return catalog
         }

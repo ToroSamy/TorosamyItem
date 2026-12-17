@@ -11,7 +11,7 @@ class SubCommand {
     
     private val holders: HashMap<String, String> = hashMapOf()
     
-    public constructor(config: ConfigurationSection?) {
+    constructor(config: ConfigurationSection?) {
         if (config == null) {
             return
         }

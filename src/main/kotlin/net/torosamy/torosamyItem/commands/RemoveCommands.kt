@@ -35,7 +35,7 @@ class RemoveCommands {
         }
         
         meta.trim = null
-        item.setItemMeta(meta)
+        item.itemMeta = meta
     }
 
     @Command(value = "ti remove tool <player>")
@@ -54,6 +54,5 @@ class RemoveCommands {
         }
         
         item.unsetData(DataComponentTypes.TOOL)
-        sender.sendMessage(MessageUtil.component("§a已成功移除该物品的工具挖掘属性。"))
     }
 }

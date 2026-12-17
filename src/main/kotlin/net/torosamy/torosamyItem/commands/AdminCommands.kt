@@ -42,7 +42,7 @@ class AdminCommands {
             sender.sendMessage(MessageUtil.component(player, ConfigUtil.langConfig.customNotFound))
             return
         }
-        val item = customItem.getItem()
+        val item = customItem.cloneItem()
 
         player.world.dropItemNaturally(player.location, item)
     }
@@ -57,8 +57,8 @@ class AdminCommands {
             sender.sendMessage(MessageUtil.component(player, ConfigUtil.langConfig.customNotFound))
             return
         }
-        val item = customItem.getItem()
-        
+        val item = customItem.cloneItem()
+
         player.inventory.setItemInMainHand(item)
     }
 
@@ -86,10 +86,14 @@ class AdminCommands {
             sender.sendMessage(MessageUtil.component(player, ConfigUtil.langConfig.customNotFound))
             return
         }
-        val item = customItem.getItem()
+        val item = customItem.cloneItem()
         item.amount = amount
-        player.inventory.addItem(item)
-        
+        val remainItem = player.inventory.addItem(item)
+
+        remainItem.values.forEach {
+            player.world.dropItemNaturally(player.location, it)
+        }
+
         if (!messaged) {
             return
         }

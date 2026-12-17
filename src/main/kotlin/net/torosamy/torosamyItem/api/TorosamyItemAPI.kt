@@ -57,7 +57,7 @@ object TorosamyItemAPI {
 
     fun canPlayAnimation(item: ItemStack): Boolean {
         val customItem = getCustomItem(item) ?: return false
-        return customItem.getItem().hasData(DataComponentTypes.DEATH_PROTECTION)
+        return customItem.cloneItem().hasData(DataComponentTypes.DEATH_PROTECTION)
     }
 
     fun getCustomItem(itemKey: String) : CustomItem?{
@@ -95,9 +95,13 @@ object TorosamyItemAPI {
 
                 val customItem = CustomItem(itemConfig, itemName)
 
-                items[itemName] = customItem
+                catalog?.addItem(customItem.cloneItem(), itemConfig.getConfigurationSection("catalog"))
 
-                catalog?.addItem(customItem.getItem(), itemConfig.getConfigurationSection("catalog"))
+                if (itemConfig.getBoolean("ignore", false)) {
+                    return@forEach
+                }
+
+                items[itemName] = customItem
             }
         }
 

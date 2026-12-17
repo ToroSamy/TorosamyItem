@@ -9,7 +9,7 @@ class Consume {
     
     val command: SubCommand
     
-    public constructor(config: ConfigurationSection?) {
+    constructor(config: ConfigurationSection?) {
         this.command = SubCommand(config)
         
         if (config == null) {
@@ -20,7 +20,7 @@ class Consume {
         this.consume = config.getBoolean("consume", true)
     }
     
-    public fun execute(player: Player) {
+    fun execute(player: Player) {
         this.command.runCommands(player)
     }
 }

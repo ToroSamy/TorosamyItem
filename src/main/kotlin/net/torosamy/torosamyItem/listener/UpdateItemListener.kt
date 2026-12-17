@@ -45,7 +45,16 @@ class UpdateItemListener : Listener {
             return
         }
 
-        customItem.updateItem(oldItem)
+        val oldHashCode = NbtUtil.getInteger(oldItem, TorosamyItemAPI.TOROSAMY_HASH_CODE_KEY)
+
+        if(customItem.hashCode == oldHashCode) {
+            return
+        }
+
+        val newItem = customItem.cloneItem()
+
+        newItem.amount = oldItem.amount.coerceAtMost(newItem.maxStackSize)
+        event.player.inventory.setItem(event.newSlot, newItem)
     }
 
     private fun sendRemoveMessage(player: Player, itemName: String) {

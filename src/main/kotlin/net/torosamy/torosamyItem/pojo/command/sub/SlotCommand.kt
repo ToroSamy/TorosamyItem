@@ -28,7 +28,7 @@ class SlotCommand {
         this.slot = EquipmentSlot.valueOf(slot.uppercase())
     }
 
-    public fun runCommands(player: Player, slot: EquipmentSlot, holders: HashMap<String, String>) {
+    fun runCommands(player: Player, slot: EquipmentSlot, holders: HashMap<String, String>) {
         if (!player.isOnline) {
             return
         }
@@ -45,7 +45,7 @@ class SlotCommand {
         command.runCommands(player, holders)
     }
 
-    public fun runCommands(player: Player, slot: EquipmentSlot) {
+    fun runCommands(player: Player, slot: EquipmentSlot) {
         runCommands(player, slot, hashMapOf())
     }
 }

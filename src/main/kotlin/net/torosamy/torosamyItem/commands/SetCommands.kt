@@ -56,7 +56,7 @@ class SetCommands {
         NbtUtil.setInteger(itemInMainHand, key, value)
     }
 
-    @Command(value = "ti set tool <player> <rules>")
+    @Command(value = "ti tool <player> <rules>")
     @Permission("torosamyitem.set.tool")
     @CommandDescription("给手上物品设置工具属性")
     fun setTool(sender: CommandSender, @Argument("player") player: Player, @Argument("rules") rulesInput: String) {

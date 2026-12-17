@@ -13,7 +13,7 @@
 - **食用脚本**：`consume` 可在吃 / 喝该物品时执行脚本，并可选择是否真正消耗物品。
 - **定时脚本**：`timer` 按 `seconds` 周期执行脚本，可用 `slot` 限定生效槽位。
 - **攻击 / 受击脚本**：`attack`、`defense` 在攻击或受击时执行脚本，同样支持槽位限定。
-- **容器黑名单**：`black-container` 中的容器不允许放入自定义物品，同时拦截漏斗吸取。
+- **容器黑名单**：`black-container` 中的容器不允许通过点击或拖拽放入自定义物品，同时拦截漏斗等容器间的物品转移与地面吸取。
 - **资源包推送**：可配置强制推送服务器材质包。
 
 ## 环境要求
@@ -109,7 +109,7 @@ resource-pack-uuid: "d6e16dcf-3f21-3a5f-83f7-c3fd8da45da6"
 ```yaml
 catalog-name: furniture_page_1
 size: 54
-title: "&9家具图鉴"
+title: "&9图鉴"
 
 items:
   主菜单:
@@ -129,7 +129,6 @@ items:
       menu:
         cooldown: 0
         leftClick: false
-        sneak: false
         onlyMainHand: true
         commands:
           - '[console] dm open 主菜单 %player_name%'
@@ -148,13 +147,13 @@ items:
 | `catalog` | 加入图鉴时的展示配置（槽位等） |
 | `consume` | 食用脚本：`consume`（是否消耗）、`commands`、`denyCommands`、`holder` |
 | `timer` | 定时脚本：`seconds`、`slot`、`commands`、`denyCommands`、`holder` |
-| `commands` | 交互脚本组：`cooldown`、`leftClick`、`sneak`、`onlyMainHand`、`commands`、`denyCommands`、`holder` |
+| `commands` | 交互脚本组：`cooldown`、`leftClick`、`onlyMainHand`、`commands`、`denyCommands`、`holder` |
 | `attack` / `defense` | 攻击 / 受击脚本：`slot`、`commands`、`denyCommands`、`holder` |
 
 说明：
 
 - `commands` 下的每个子节点是一个独立的交互动作；`leftClick: false` 表示右键触发。
-- `onlyMainHand: true` 时只有主手操作才会触发，`sneak: true` 时要求潜行。
+- `onlyMainHand: true` 时只有主手操作才会触发。
 - `slot` 可填 `HAND`、`OFF_HAND`、`HEAD`、`CHEST`、`LEGS`、`FEET`。
 - 图鉴界面中 OP 左键可复制物品，其余玩家只能查看；每个槽位的左 / 右键脚本由该物品的 `catalog` 配置提供。
 
@@ -170,7 +169,7 @@ items:
 `black-container` 中列出的容器会拦截自定义物品，按需删除对应类型即可。
 
 **Q：右键自定义物品没有反应？**
-交互脚本由 `commands` 下的子节点驱动，需确认 `leftClick`、`sneak`、`onlyMainHand` 与操作一致；若 `interact: false`，物品的原版右键行为也会被取消。
+交互脚本由 `commands` 下的子节点驱动，需确认 `leftClick`、`onlyMainHand` 与操作一致；若 `interact: false`，物品的原版右键行为也会被取消。
 
 **Q：图鉴里看不到新物品？**
 条目的 `catalog` 只决定展示位置，图鉴本身由 `catalog-name` / `size` / `title` 声明，修改后执行 `/ti reload`。

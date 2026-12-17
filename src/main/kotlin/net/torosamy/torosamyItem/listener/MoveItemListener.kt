@@ -6,6 +6,8 @@ import org.bukkit.Material
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.inventory.InventoryClickEvent
+import org.bukkit.event.inventory.InventoryDragEvent
+import org.bukkit.event.inventory.InventoryMoveItemEvent
 import org.bukkit.event.inventory.InventoryPickupItemEvent
 import org.bukkit.event.inventory.InventoryType
 
@@ -51,6 +53,39 @@ class MoveItemListener : Listener {
 
         // 当前打开的容器类型在黑名单中则取消
         if (isBlackContainer(event.inventory.type)) {
+            event.isCancelled = true
+        }
+    }
+
+    // 阻止玩家通过拖拽把 Torosamy 物品放进黑名单容器
+    @EventHandler
+    fun onDrag(event: InventoryDragEvent) {
+        val topInventory = event.view.topInventory
+
+        if (!isBlackContainer(topInventory.type)) {
+            return
+        }
+
+        if (event.rawSlots.none { it < topInventory.size }) {
+            return
+        }
+
+        val isCustomItem = TorosamyItemAPI.isTorosamyItem(event.oldCursor) ||
+            event.newItems.values.any { TorosamyItemAPI.isTorosamyItem(it) }
+
+        if (isCustomItem) {
+            event.isCancelled = true
+        }
+    }
+
+    // 阻止漏斗等容器间转移 Torosamy 物品
+    @EventHandler
+    fun onInventoryMoveItem(event: InventoryMoveItemEvent) {
+        if (!TorosamyItemAPI.isTorosamyItem(event.item)) {
+            return
+        }
+
+        if (isBlackContainer(event.source.type) || isBlackContainer(event.destination.type)) {
             event.isCancelled = true
         }
     }

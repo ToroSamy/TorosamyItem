@@ -3,7 +3,6 @@ package net.torosamy.torosamyItem.pojo
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI
 import net.torosamy.torosamyCore.utils.NbtUtil
 import net.torosamy.torosamyItem.api.TorosamyItemAPI
-import net.torosamy.torosamyItem.api.TorosamyItemAPI.TOROSAMY_HASH_CODE_KEY
 import net.torosamy.torosamyItem.pojo.command.sub.Consume
 import net.torosamy.torosamyItem.pojo.command.sub.Interact
 import net.torosamy.torosamyItem.pojo.command.sub.SlotCommand
@@ -66,25 +65,8 @@ class CustomItem {
         this.defense = SlotCommand(config.getConfigurationSection("defense"))
     }
 
-    fun updateItem(oldItem: ItemStack) : Boolean{
-        val oldHashCode = NbtUtil.getInteger(oldItem, TOROSAMY_HASH_CODE_KEY)
 
-        if(hashCode == oldHashCode) {
-            return false
-        }
-
-        val newItem = getItem()
-
-        oldItem.type = newItem.type
-        oldItem.itemMeta = newItem.itemMeta
-
-        NbtUtil.setString(oldItem, TorosamyItemAPI.TOROSAMY_ITEM_KEY, itemKey)
-        NbtUtil.setInteger(oldItem, TorosamyItemAPI.TOROSAMY_HASH_CODE_KEY, hashCode)
-
-        return true
-    }
-
-    fun getItem(): ItemStack {
+    fun cloneItem(): ItemStack {
         return itemStack.clone()
     }
 }
