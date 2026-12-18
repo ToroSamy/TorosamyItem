@@ -12,7 +12,7 @@ class Interact {
     val playerCooldown = HashMap<String, Long>()
     val onlyMainHand: Boolean
 
-    private constructor(key: String, config: ConfigurationSection) {
+    constructor(key: String, config: ConfigurationSection) {
         this.key = key
         this.cooldown = config.getInt("cooldown",0)
         this.leftClick = config.getBoolean("leftClick", false)
@@ -48,25 +48,12 @@ class Interact {
 
         return -remainTime
     }
+
+    fun conditions(player: Player): Boolean {
+        return subCommand.conditions(player)
+    }
     
     fun execute(player: Player) {
         subCommand.runCommands(player)
-    }
-
-    companion object {
-        fun generateCommandGroup(config: ConfigurationSection?): HashMap<String, Interact> {
-            val result: HashMap<String, Interact> = HashMap()
-            
-            if (config == null) {
-                return result   
-            }
-
-            for (it in config.getKeys(false)) {
-                val section = config.getConfigurationSection(it) ?: continue
-                
-                result[it] = Interact(it, section)
-            }
-            return result
-        }
     }
 }

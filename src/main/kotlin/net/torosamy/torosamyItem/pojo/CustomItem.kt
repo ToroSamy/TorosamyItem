@@ -58,11 +58,20 @@ class CustomItem {
 
         this.timer = Timer(config.getConfigurationSection("timer"))
 
-        this.interactGroup.putAll(Interact.generateCommandGroup(config.getConfigurationSection("commands")))
-
         this.attack = SlotCommand(config.getConfigurationSection("attack"))
 
         this.defense = SlotCommand(config.getConfigurationSection("defense"))
+
+        initInteractGroup(config)
+    }
+    private fun initInteractGroup(config: ConfigurationSection) {
+        val commandListSection = config.getConfigurationSection("commands") ?: return
+
+        for (it in commandListSection.getKeys(false)) {
+            val section = commandListSection.getConfigurationSection(it) ?: continue
+
+            this.interactGroup[it] = Interact(it, section)
+        }
     }
 
 

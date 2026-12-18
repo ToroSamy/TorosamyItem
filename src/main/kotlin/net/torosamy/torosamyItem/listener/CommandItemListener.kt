@@ -44,6 +44,10 @@ class CommandItemListener : Listener {
                 continue
             }
 
+            if (!command.conditions(player)) {
+                continue
+            }
+
             val remainTime = command.updateCooldown(player)
 
             if (remainTime == 0L) {

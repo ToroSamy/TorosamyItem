@@ -10,14 +10,21 @@ class SubCommand {
     private val denyCommands: HashMap<String, List<String>> = hashMapOf()
     
     private val holders: HashMap<String, String> = hashMapOf()
+
+    private val conditionsCommands: ArrayList<String> = arrayListOf()
     
     constructor(config: ConfigurationSection?) {
         if (config == null) {
             return
         }
+        this.conditionsCommands.addAll(config.getStringList("conditions"))
         this.commands.addAll(config.getStringList("commands"))
         this.holders.putAll(initHolders(config))
         this.denyCommands.putAll(initDenyCommands(config))
+    }
+
+    fun conditions(player: Player): Boolean {
+        return TorosamyCoreAPI.runScripts(player, this.conditionsCommands, this.denyCommands, this.holders)
     }
 
     fun runCommands(player: Player) {
