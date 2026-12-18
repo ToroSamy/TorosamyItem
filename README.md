@@ -145,7 +145,7 @@ items:
 | `preventShoot` | 是否禁止射出该物品（默认十字弩为 `true`） |
 | `disappear` | 切换手持时执行的脚本；脚本失败则物品被销毁 |
 | `catalog` | 加入图鉴时的展示配置（槽位等） |
-| `consume` | 食用脚本：`consume`（是否消耗）、`commands`、`denyCommands`、`holder` |
+| `consume` | 食用脚本：`consume`（是否消耗，`false` 时物品不消耗且食用效果照常生效，即可无限吃）、`commands`、`denyCommands`、`holder` |
 | `timer` | 定时脚本：`seconds`、`slot`、`commands`、`denyCommands`、`holder` |
 | `commands` | 交互脚本组：`cooldown`、`leftClick`、`onlyMainHand`、`commands`、`denyCommands`、`holder` |
 | `attack` / `defense` | 攻击 / 受击脚本：`slot`、`commands`、`denyCommands`、`holder` |

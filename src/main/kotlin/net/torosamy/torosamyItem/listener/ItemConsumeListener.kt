@@ -20,7 +20,7 @@ class ItemConsumeListener : Listener{
         customItem.consume.execute(player)
         
         if (!customItem.consume.consume) {
-            event.isCancelled = true
+            event.replacement = event.item
         }
     }
 }
